@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exam Results | Cognitive Sanctuary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#b4c5ff",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary": "#9d3000",
+                    "surface-variant": "#d6e3fb",
+                    "inverse-on-surface": "#eaf1ff",
+                    "tertiary-container": "#c73f00",
+                    "on-background": "#0f1c2d",
+                    "on-secondary-fixed-variant": "#294388",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "primary-container": "#0061ff",
+                    "primary": "#004bca",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#ffdbd0",
+                    "inverse-primary": "#b4c5ff",
+                    "on-primary-container": "#f1f2ff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#737687",
+                    "secondary": "#435ba2",
+                    "secondary-container": "#99b1fe",
+                    "on-secondary-fixed": "#00174b",
+                    "error-container": "#ffdad6",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c2c6d9",
+                    "surface-tint": "#0052dc",
+                    "surface-container-highest": "#d6e3fb",
+                    "on-surface-variant": "#424656",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#390c00",
+                    "on-tertiary-fixed-variant": "#832700",
+                    "surface": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "background": "#f8f9ff",
+                    "on-tertiary-container": "#ffefeb",
+                    "inverse-surface": "#243143",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#cddbf2",
+                    "on-surface": "#0f1c2d",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb59d",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary-container": "#274187",
+                    "primary-fixed": "#dbe1ff",
+                    "secondary-fixed": "#dbe1ff",
+                    "surface-container": "#e6eeff",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-shift { transition: background-color 0.3s ease; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm shadow-blue-500/5">
+<div class="bg-gradient-to-r from-blue-600 to-blue-400 h-1 absolute top-0 w-full"></div>
+<div class="flex justify-between items-center h-16 px-6 w-full max-w-full">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50">Cognitive Sanctuary</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-8 text-sm font-medium">
+<a class="text-slate-500 hover:text-blue-600 transition-colors" href="#">Dashboard</a>
+<a class="text-blue-700 font-semibold transition-colors" href="#">Active Exams</a>
+<a class="text-slate-500 hover:text-blue-600 transition-colors" href="#">Resources</a>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 hover:text-blue-600 active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-blue-600 active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<img alt="Examinee Profile Avatar" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBstFKuQX-bnETA3IVoLmFkUjXZWrhcIWWgVxgXsdDSr4owqw5IW42j6qoWDHzW-9r1cI6PAvn0DlHz-dDl1qx_GFLmqxzLtes28Zgo0gWbYEIssaGku9Ry5MSqGDJegiKxs7hz9B4LsiGJnpGQq7xVoZ-khUJCGtlTs__LXNos8lTzpjqaIZAb4_kxoijsYyhOemVZw7By9XT3ah0jBl-Qad58s-_leC2jpYA8ESICJETkGsltZdb_RJtCZja0ns9pv_TZwiBjNV4"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen pt-16">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 bg-slate-50 dark:bg-slate-950 py-8 px-4 fixed left-0 overflow-y-auto">
+<div class="px-4 mb-8">
+<h2 class="text-lg font-black text-slate-900 dark:text-white">Exam Portal</h2>
+<p class="text-xs font-medium tracking-wide text-slate-500 uppercase">Examinee Session</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-blue-50 dark:hover:bg-slate-800/50 transition-all hover:translate-x-1 duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 rounded-xl px-4 py-3 shadow-sm shadow-blue-500/10 transition-all hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="text-sm font-medium tracking-wide">Active Exams</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-blue-50 dark:hover:bg-slate-800/50 transition-all hover:translate-x-1 duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-sm font-medium tracking-wide">Result Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-blue-50 dark:hover:bg-slate-800/50 transition-all hover:translate-x-1 duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm font-medium tracking-wide">Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4">
+<div class="bg-primary-container/10 p-4 rounded-xl">
+<p class="text-xs font-bold text-primary mb-1 uppercase tracking-widest">Support</p>
+<p class="text-xs text-on-surface-variant mb-3">Stuck with a technical issue?</p>
+<button class="w-full py-2 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/90 transition-colors">Need Help?</button>
+</div>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-red-50 dark:hover:bg-red-950/20 transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-sm font-medium tracking-wide">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 bg-surface p-6 md:p-12">
+<div class="max-w-5xl mx-auto">
+<!-- Success/Encouragement Header -->
+<section class="mb-12 text-center md:text-left">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary rounded-full mb-4">
+<span class="material-symbols-outlined text-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-xs font-bold tracking-widest uppercase">Session Completed</span>
+</div>
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-on-surface mb-4">Great work, Alexander!</h1>
+<p class="text-lg text-on-surface-variant max-w-2xl leading-relaxed">Your performance in <span class="font-semibold text-primary">Advanced Cognitive Architecture II</span> has been processed. You have successfully met the certification threshold.</p>
+</section>
+<!-- Bento Grid Results Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Main Score Card -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 md:p-10 flex flex-col md:flex-row items-center gap-10 shadow-sm border border-outline-variant/10">
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- Circular Progress Simulation -->
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-low" cx="96" cy="96" fill="none" r="88" stroke="currentColor" stroke-width="12"></circle>
+<circle cx="96" cy="96" fill="none" r="88" stroke="url(#scoreGradient)" stroke-dasharray="552.92" stroke-dashoffset="66.35" stroke-linecap="round" stroke-width="12"></circle>
+<defs>
+<lineargradient id="scoreGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#004bca"></stop>
+<stop offset="100%" stop-color="#0061ff"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-5xl font-black tracking-tighter text-on-surface">88<span class="text-2xl text-on-surface-variant font-medium">%</span></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant mt-1">Final Score</span>
+</div>
+</div>
+<div class="flex-1 space-y-6">
+<div>
+<h3 class="text-2xl font-bold tracking-tight text-on-surface">Examination Summary</h3>
+<p class="text-sm text-on-surface-variant mt-1">Status: <span class="text-primary font-bold">PASSED</span> • 8th Nov 2024</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider block mb-1">Time Taken</span>
+<span class="text-lg font-bold text-on-surface">42m 15s</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider block mb-1">Accuracy</span>
+<span class="text-lg font-bold text-on-surface">92.4%</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex-1 py-4 bg-gradient-to-r from-primary to-primary-container text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                                    View Detailed Script
+                                </button>
+<button class="p-4 bg-surface-container-high text-on-secondary-container rounded-xl hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Side Stats / Peer Rank -->
+<div class="md:col-span-4 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant/10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg" data-icon="leaderboard" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="text-[10px] font-bold text-on-surface-variant bg-surface-container-low px-2 py-1 rounded">GLOBAL RANK</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-1">You performed better than</p>
+<h4 class="text-3xl font-black text-on-surface">94% <span class="text-base font-normal text-on-surface-variant">of candidates</span></h4>
+<div class="mt-4 h-2 bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[94%] rounded-full"></div>
+</div>
+</div>
+<div class="bg-inverse-surface text-inverse-on-surface rounded-xl p-6 shadow-lg">
+<h4 class="text-sm font-bold uppercase tracking-widest mb-4">Next Steps</h4>
+<ul class="space-y-4">
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="workspace_premium">workspace_premium</span>
+<div>
+<p class="text-sm font-semibold">Download Certificate</p>
+<p class="text-xs text-on-surface-variant">Available in PDF/OpenBadge</p>
+</div>
+</li>
+<li class="flex gap-3 items-start">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="school">school</span>
+<div>
+<p class="text-sm font-semibold">Level III Eligibility</p>
+<p class="text-xs text-on-surface-variant">Enrollment now open</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Category Breakdown -->
+<div class="md:col-span-12 bg-surface-container-lowest rounded-xl p-8 md:p-10 shadow-sm border border-outline-variant/10">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+<div>
+<h3 class="text-2xl font-bold tracking-tight text-on-surface">Performance Breakdown</h3>
+<p class="text-sm text-on-surface-variant">Insight into your cognitive domains and areas of expertise</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-xs font-bold bg-surface-container-low text-on-surface-variant rounded-full border border-outline-variant/20">All Categories</button>
+<button class="px-4 py-2 text-xs font-bold text-on-surface-variant rounded-full border border-outline-variant/20">Weak Points</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Category 1 -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<h5 class="text-sm font-bold text-on-surface">Neural Mapping</h5>
+<p class="text-xs text-on-surface-variant">High Precision Area</p>
+</div>
+<span class="text-xl font-black text-primary">98%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[98%] rounded-full"></div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">You demonstrated exceptional mastery of spatial neural structures and signal propagation patterns.</p>
+</div>
+<!-- Category 2 -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<h5 class="text-sm font-bold text-on-surface">System Ethics</h5>
+<p class="text-xs text-on-surface-variant">Standard Performance</p>
+</div>
+<span class="text-xl font-black text-secondary">72%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[72%] rounded-full"></div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">General grasp of compliance protocols. Minor inconsistencies noted in autonomous governance scenarios.</p>
+</div>
+<!-- Category 3 -->
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<h5 class="text-sm font-bold text-on-surface">Stress Response</h5>
+<p class="text-xs text-on-surface-variant">Exceeding Expectations</p>
+</div>
+<span class="text-xl font-black text-primary">85%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%] rounded-full"></div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Effective management of complex decision-making under high-latency simulation environments.</p>
+</div>
+</div>
+</div>
+<!-- Visual Reinforcement (Editorial Image) -->
+<div class="md:col-span-7 h-64 rounded-xl overflow-hidden relative shadow-sm">
+<img class="w-full h-full object-cover grayscale-[0.2] contrast-[1.1]" data-alt="vibrant collaborative workspace with young professionals celebrating success in a modern sunlit glass office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_l4gyQjSRcnArzqjcxPhNeEahtjItKLjTsHmRnnMyPmHRltnmOIBYafZE9IBlO0_WyFX3DwSwt-7aCwZvgW_OfTIvJiim9RQE5aS5EN7ZW_X2GGXxRC8VGlMYFie64WYm6076c0iUBVG_zOULvir5HBT1iRBGE6nXGqqt9YJGWPCVdZwmzD9pG7AA3Lt5p04Mm6dhpAPhu4spb-CF6bgGptmrSyfc7Z0Rf8usJg-xt5pS-r-lZQqjYfT_mVEELa14UoumN72yzSA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+<div class="absolute bottom-6 left-8 text-white">
+<p class="text-xs font-bold uppercase tracking-widest mb-1 opacity-80">Career Milestone</p>
+<h4 class="text-2xl font-bold tracking-tight">Your future looks bright, Alexander.</h4>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="md:col-span-5 bg-surface-container rounded-xl p-8 flex flex-col justify-center">
+<h4 class="text-lg font-bold text-on-surface mb-4">What would you like to do next?</h4>
+<div class="space-y-3">
+<button class="w-full flex items-center justify-between px-6 py-4 bg-white text-on-surface-variant font-semibold rounded-xl hover:bg-white/80 transition-all group">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+                                    Return to History
+                                </span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="w-full flex items-center justify-between px-6 py-4 bg-white text-on-surface-variant font-semibold rounded-xl hover:bg-white/80 transition-all group">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="grid_view">grid_view</span>
+                                    Go to Dashboard
+                                </span>
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Fine Print -->
+<footer class="mt-12 text-center text-on-surface-variant opacity-50">
+<p class="text-xs">Cognitive Sanctuary © 2024 • Examination ID: CSR-992-001 • All results are verified through decentralized consensus protocol.</p>
+</footer>
+</div>
+</main>
+</div>
+</body></html>

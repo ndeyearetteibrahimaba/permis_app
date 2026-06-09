@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#b4c5ff",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary": "#9d3000",
+                        "surface-variant": "#d6e3fb",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-container": "#c73f00",
+                        "on-background": "#0f1c2d",
+                        "on-secondary-fixed-variant": "#294388",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "primary-container": "#0061ff",
+                        "primary": "#004bca",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdbd0",
+                        "inverse-primary": "#b4c5ff",
+                        "on-primary-container": "#f1f2ff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#737687",
+                        "secondary": "#435ba2",
+                        "secondary-container": "#99b1fe",
+                        "on-secondary-fixed": "#00174b",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c2c6d9",
+                        "surface-tint": "#0052dc",
+                        "surface-container-highest": "#d6e3fb",
+                        "on-surface-variant": "#424656",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#390c00",
+                        "on-tertiary-fixed-variant": "#832700",
+                        "surface": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "background": "#f8f9ff",
+                        "on-tertiary-container": "#ffefeb",
+                        "inverse-surface": "#243143",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#cddbf2",
+                        "on-surface": "#0f1c2d",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#00174b",
+                        "on-secondary-container": "#274187",
+                        "primary-fixed": "#dbe1ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "surface-container": "#e6eeff",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-shift { transition: background-color 0.3s ease; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen">
+<!-- TopAppBar Shell -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm shadow-blue-500/5 h-16">
+<div class="bg-gradient-to-r from-blue-600 to-blue-400 h-1 absolute top-0 w-full"></div>
+<div class="flex justify-between items-center h-full px-6 w-full max-w-full">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tighter text-slate-900">Cognitive Sanctuary</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-500 hover:text-blue-600 transition-colors text-sm font-medium" href="#">Dashboard</a>
+<a class="text-slate-500 hover:text-blue-600 transition-colors text-sm font-medium" href="#">Active Exams</a>
+<a class="text-slate-500 hover:text-blue-600 transition-colors text-sm font-medium" href="#">Result Analytics</a>
+<a class="text-blue-700 font-semibold text-sm" href="#">Settings</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:text-blue-600 active:scale-95 duration-200" data-icon="timer">timer</button>
+<button class="material-symbols-outlined text-slate-500 hover:text-blue-600 active:scale-95 duration-200" data-icon="notifications">notifications</button>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high border-2 border-primary-fixed">
+<img alt="Examinee Profile Avatar" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional man in a bright office with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBryzVseefFlY9EPf8GNglqgaammiCJ43XUVBHNxUDJHyNEaR08cEcpGD_dQNsc7mddLE5vV0lvskKgSXACg9vUCz1ybQSKsiRSZcfhDWQE2jAVB8gK7CTp1FAv_aw3bIzpU53HRnlqLMMS589jQMdHAeSKmUiieKpj0MkV7C0d0OoNbUugQWAiHhfvkXcEB8io3AjvALG5yIzIAg7d2vjglox5GoTK4u9ST7pRwEda_sijz5O15pQpA85lJf0P6qPAlJJJsjfur-s"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Layout Container -->
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar Shell -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 bg-slate-50 py-8 px-4 border-r-0 sticky top-16">
+<div class="mb-8 px-4">
+<h2 class="text-lg font-black text-slate-900 tracking-tight">Exam Portal</h2>
+<p class="text-xs text-slate-500 font-medium tracking-wide">Examinee Session</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-blue-50 hover:translate-x-1 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-blue-50 hover:translate-x-1 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="text-sm font-medium tracking-wide">Active Exams</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-blue-50 hover:translate-x-1 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-sm font-medium tracking-wide">Result Analytics</span>
+</a>
+<a class="flex items-center gap-3 bg-white text-blue-700 px-4 py-3 shadow-sm shadow-blue-500/10 rounded-xl font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm font-medium tracking-wide">Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-4">
+<div class="bg-primary-container/10 p-4 rounded-xl">
+<p class="text-xs font-semibold text-primary mb-2">Need Help?</p>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Access 24/7 technical support for your exam sessions.</p>
+</div>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-red-50 hover:text-error transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-sm font-medium tracking-wide">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 bg-surface p-6 md:p-10 lg:p-12 overflow-y-auto">
+<div class="max-w-6xl mx-auto">
+<header class="mb-12">
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Account Settings</h1>
+<p class="text-on-surface-variant body-lg">Manage your personal information, security preferences, and exam records.</p>
+</header>
+<!-- Bento Grid Layout for Settings Sections -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Profile Card -->
+<section class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-sm shadow-blue-500/5">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-xl font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+                                Personal Information
+                            </h2>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg text-sm font-semibold shadow-sm hover:opacity-90 transition-opacity">Save Changes</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Full Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/40 text-on-surface font-medium" type="text" value="Alexander Thorne"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Email Address</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/40 text-on-surface font-medium" type="email" value="alex.thorne@university.edu"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Student ID</label>
+<input class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-3 text-on-surface-variant font-medium cursor-not-allowed" readonly="" type="text" value="UC-992031-B"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Department</label>
+<select class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/40 text-on-surface font-medium">
+<option>Computer Science &amp; AI</option>
+<option>Information Technology</option>
+<option>Software Engineering</option>
+</select>
+</div>
+<div class="md:col-span-2 space-y-1">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Bio</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/40 text-on-surface font-medium resize-none" rows="3">Senior student specializing in neural networks and cognitive computing systems. Preparing for postgraduate research.</textarea>
+</div>
+</div>
+</section>
+<!-- Notification Card -->
+<section class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-8 shadow-sm shadow-blue-500/5">
+<h2 class="text-xl font-bold text-on-surface flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary" data-icon="notifications_active">notifications_active</span>
+                            Preferences
+                        </h2>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-bold text-sm text-on-surface">Email Alerts</p>
+<p class="text-xs text-on-surface-variant">Upcoming exam reminders</p>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-bold text-sm text-on-surface">SMS Verification</p>
+<p class="text-xs text-on-surface-variant">Login security codes</p>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-bold text-sm text-on-surface">Weekly Analytics</p>
+<p class="text-xs text-on-surface-variant">Performance reports</p>
+</div>
+<div class="w-12 h-6 bg-outline-variant/30 rounded-full relative cursor-pointer">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full shadow-sm"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant/10">
+<h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Current Language</h3>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="language">language</span>
+<span class="text-sm font-semibold">English (United States)</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm ml-auto" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</section>
+<!-- Security Settings -->
+<section class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-8 shadow-sm shadow-blue-500/5">
+<h2 class="text-xl font-bold text-on-surface flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+                            Security
+                        </h2>
+<div class="space-y-6">
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">Current Password</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/40 text-on-surface" placeholder="••••••••••••" type="password"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-widest px-1">New Password</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/40 text-on-surface" placeholder="New strong password" type="password"/>
+</div>
+<button class="w-full py-3 bg-surface-container-high text-on-secondary-container rounded-xl text-sm font-bold hover:bg-secondary-container transition-colors">Update Security Credentials</button>
+<div class="p-4 bg-error-container/30 rounded-xl border border-error/10">
+<p class="text-xs font-bold text-error mb-1">Advanced Action</p>
+<p class="text-xs text-on-error-container mb-3">Signing out will terminate all current active sessions across all devices.</p>
+<button class="text-xs font-bold text-error hover:underline">Log out from all devices</button>
+</div>
+</div>
+</section>
+<!-- Exam History List -->
+<section class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-8 shadow-sm shadow-blue-500/5">
+<div class="flex items-center justify-between mb-8">
+<h2 class="text-xl font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+                                Recent Exam History
+                            </h2>
+<a class="text-sm font-semibold text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="flex items-center gap-4 p-4 hover:bg-surface-container-low rounded-xl transition-colors group">
+<div class="w-12 h-12 bg-primary-fixed rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="functions">functions</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-on-surface">Advanced Calculus II</p>
+<p class="text-xs text-on-surface-variant">Completed on Oct 12, 2023</p>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-primary">94%</p>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Grade: A</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-4 p-4 hover:bg-surface-container-low rounded-xl transition-colors group">
+<div class="w-12 h-12 bg-secondary-fixed-dim rounded-xl flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-on-surface">Neural Networks 101</p>
+<p class="text-xs text-on-surface-variant">Completed on Sep 28, 2023</p>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-secondary">88%</p>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Grade: B+</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-4 p-4 hover:bg-surface-container-low rounded-xl transition-colors group">
+<div class="w-12 h-12 bg-tertiary-fixed rounded-xl flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-on-surface">Systems Architecture</p>
+<p class="text-xs text-on-surface-variant">Completed on Sep 15, 2023</p>
+</div>
+<div class="text-right">
+<p class="text-lg font-black text-tertiary">91%</p>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Grade: A-</p>
+</div>
+</div>
+</div>
+<!-- Performance Banner -->
+<div class="mt-8 bg-gradient-to-br from-primary to-primary-container p-6 rounded-2xl text-on-primary flex items-center gap-6">
+<div class="flex-1">
+<p class="text-xs font-bold uppercase tracking-widest opacity-80 mb-1">Global Standing</p>
+<p class="text-2xl font-black">Top 5% of Department</p>
+<p class="text-sm opacity-90 mt-2">Your consistent performance has qualified you for the Honors Research Program.</p>
+</div>
+<div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/30">
+<span class="material-symbols-outlined text-3xl" data-icon="trophy" data-weight="fill" style="font-variation-settings: 'FILL' 1;">trophy</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<!-- Responsive Mobile Shell (BottomNavBar) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-xl flex justify-around items-center h-16 z-50 shadow-2xl border-t border-slate-100">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="text-[10px] font-bold">Exams</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-[10px] font-bold">Results</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-blue-700">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</button>
+</nav>
+</body></html>

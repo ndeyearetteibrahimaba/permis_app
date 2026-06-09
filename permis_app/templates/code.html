@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Examen du Permis de Conduire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        font-family: Inter, sans-serif;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gray-50 text-gray-900">
+    <header
+      class="fixed top-0 w-full bg-white shadow-md h-16 flex items-center justify-between px-6"
+    >
+      <h1 class="font-bold text-lg text-blue-700">Examen Permis de Conduire</h1>
+      <div class="flex items-center gap-4">
+        <span class="text-sm font-mono bg-blue-100 px-3 py-1 rounded" id="timer"
+          >Temps : 40:00</span
+        >
+      </div>
+    </header>
+
+    <main class="pt-24 px-6 max-w-3xl mx-auto">
+      {% for question in questions %}
+      <div
+        class="question-block bg-white rounded-xl shadow p-6 mb-6"
+        id="q{{ forloop.counter }}"
+      >
+        <h2 class="text-blue-600 font-bold text-sm mb-2">
+          Question {{ forloop.counter }} / {{ questions|length }}
+        </h2>
+        <h3 class="text-xl font-semibold mb-6">{{ question.texte }}</h3>
+
+        <form method="POST" action="{% url 'examen' %}">
+          {% csrf_token %}
+          <input type="hidden" name="session_id" value="{{ session.id }}" />
+          <input type="hidden" name="question_id" value="{{ question.id }}" />
+
+          <div class="space-y-4">
+            <label
+              class="flex items-center gap-3 p-4 border rounded hover:bg-gray-100 cursor-pointer"
+            >
+              <input type="radio" name="reponse" value="a" /> {{
+              question.option_a }}
+            </label>
+            <label
+              class="flex items-center gap-3 p-4 border rounded hover:bg-gray-100 cursor-pointer"
+            >
+              <input type="radio" name="reponse" value="b" /> {{
+              question.option_b }}
+            </label>
+            <label
+              class="flex items-center gap-3 p-4 border rounded hover:bg-gray-100 cursor-pointer"
+            >
+              <input type="radio" name="reponse" value="c" /> {{
+              question.option_c }}
+            </label>
+            <label
+              class="flex items-center gap-3 p-4 border rounded hover:bg-gray-100 cursor-pointer"
+            >
+              <input type="radio" name="reponse" value="d" /> {{
+              question.option_d }}
+            </label>
+          </div>
+
+          <div class="flex justify-end mt-6">
+            <button
+              type="submit"
+              class="px-5 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+            >
+              Valider & Suivant
+            </button>
+          </div>
+        </form>
+      </div>
+      {% empty %}
+      <div class="bg-white rounded-xl shadow p-6 text-center">
+        <p class="text-gray-500">
+          Aucune question disponible. Ajoutez des questions depuis l'admin.
+        </p>
+        <a href="/admin/" class="text-blue-600 font-semibold"
+          >Aller à l'admin</a
+        >
+      </div>
+      {% endfor %}
+    </main>
+
+    <script>
+      // Minuterie 40 minutes
+      let temps = 40 * 60;
+      const timer = document.getElementById("timer");
+      setInterval(() => {
+        temps--;
+        const min = Math.floor(temps / 60)
+          .toString()
+          .padStart(2, "0");
+        const sec = (temps % 60).toString().padStart(2, "0");
+        timer.textContent = `Temps : ${min}:${sec}`;
+        if (temps <= 0) timer.textContent = "Temps écoulé !";
+      }, 1000);
+    </script>
+  </body>
+</html>

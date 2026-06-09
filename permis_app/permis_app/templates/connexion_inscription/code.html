@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html class="light" lang="fr">
+
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Plateforme Permis de Conduire | Authentification</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+body { font-family: Inter, sans-serif; }
+
+.glass {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+}
+
+.bg-soft {
+  background: radial-gradient(circle at top right, rgba(0,75,202,0.08), transparent 50%);
+}
+</style>
+
+</head>
+
+<body class="bg-gray-50 min-h-screen flex flex-col bg-soft">
+
+<!-- HEADER -->
+<header class="fixed top-0 w-full bg-white shadow h-16 flex items-center justify-between px-6">
+  <h1 class="font-bold text-blue-700">Permis de Conduire - Plateforme Officielle</h1>
+  <div class="text-sm text-gray-500">Examen Théorique</div>
+</header>
+
+<!-- MAIN -->
+<main class="flex items-center justify-center flex-1 pt-20 px-4">
+
+<div class="w-full max-w-md glass rounded-2xl shadow-lg p-8">
+
+  <h2 class="text-2xl font-bold text-center mb-2">Créer un compte</h2>
+  <p class="text-sm text-gray-500 text-center mb-6">
+    Accédez à la plateforme d’examen du Code de la route
+  </p>
+
+  <form class="space-y-4">
+
+    <!-- Nom -->
+    <div class="grid grid-cols-2 gap-3">
+      <input class="p-3 rounded border w-full" placeholder="Nom"/>
+      <input class="p-3 rounded border w-full" placeholder="Prénom"/>
+    </div>
+
+    <!-- Email -->
+    <input class="p-3 rounded border w-full" type="email" placeholder="Email utilisateur"/>
+
+    <!-- Mot de passe -->
+    <input class="p-3 rounded border w-full" type="password" placeholder="Mot de passe sécurisé"/>
+
+    <!-- Checkbox -->
+    <div class="flex items-center gap-2 text-sm">
+      <input type="checkbox"/>
+      <label>J’accepte les règles de l’examen du Code de la route</label>
+    </div>
+
+    <!-- Button -->
+    <button class="w-full bg-blue-600 text-white py-3 rounded hover:bg-blue-700 transition">
+      Créer un compte
+    </button>
+
+  </form>
+
+  <!-- Login -->
+  <p class="text-center text-sm mt-6 text-gray-500">
+    Déjà inscrit ? <span class="text-blue-600 font-semibold cursor-pointer">Se connecter</span>
+  </p>
+
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="text-center text-xs text-gray-400 py-6">
+  Plateforme d’entraînement au permis de conduire © 2026
+</footer>
+
+</body>
+</html>

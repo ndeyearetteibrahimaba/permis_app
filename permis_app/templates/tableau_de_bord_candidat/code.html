@@ -1,0 +1,666 @@
+<!doctype html>
+
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Cognitive Sanctuary - Candidate Dashboard</title>
+    <!-- Material Symbols -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts: Inter -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#b4c5ff",
+              "surface-container-low": "#eff4ff",
+              tertiary: "#9d3000",
+              "surface-variant": "#d6e3fb",
+              "inverse-on-surface": "#eaf1ff",
+              "tertiary-container": "#c73f00",
+              "on-background": "#0f1c2d",
+              "on-secondary-fixed-variant": "#294388",
+              "on-primary-fixed-variant": "#003ea8",
+              "primary-container": "#0061ff",
+              primary: "#004bca",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdbd0",
+              "inverse-primary": "#b4c5ff",
+              "on-primary-container": "#f1f2ff",
+              "surface-container-lowest": "#ffffff",
+              outline: "#737687",
+              secondary: "#435ba2",
+              "secondary-container": "#99b1fe",
+              "on-secondary-fixed": "#00174b",
+              "error-container": "#ffdad6",
+              "on-secondary": "#ffffff",
+              "outline-variant": "#c2c6d9",
+              "surface-tint": "#0052dc",
+              "surface-container-highest": "#d6e3fb",
+              "on-surface-variant": "#424656",
+              "on-error-container": "#93000a",
+              "on-tertiary-fixed": "#390c00",
+              "on-tertiary-fixed-variant": "#832700",
+              surface: "#f8f9ff",
+              "surface-container-high": "#dce9ff",
+              background: "#f8f9ff",
+              "on-tertiary-container": "#ffefeb",
+              "inverse-surface": "#243143",
+              error: "#ba1a1a",
+              "surface-dim": "#cddbf2",
+              "on-surface": "#0f1c2d",
+              "on-tertiary": "#ffffff",
+              "tertiary-fixed-dim": "#ffb59d",
+              "primary-fixed-dim": "#b4c5ff",
+              "surface-bright": "#f8f9ff",
+              "on-primary-fixed": "#00174b",
+              "on-secondary-container": "#274187",
+              "primary-fixed": "#dbe1ff",
+              "secondary-fixed": "#dbe1ff",
+              "surface-container": "#e6eeff",
+              "on-error": "#ffffff",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            fontFamily: {
+              headline: ["Inter", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+              label: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(24px);
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface min-h-screen flex overflow-hidden">
+    <!-- Progress Ribbon -->
+    <div class="fixed top-0 left-0 w-full h-1 bg-primary z-[60]"></div>
+    <!-- SideNavBar (Authority: JSON & Design System) -->
+    <aside
+      class="hidden md:flex flex-col h-screen w-64 bg-slate-50 dark:bg-slate-950 border-r-0 py-8 px-4 z-50"
+    >
+      <div class="mb-10 px-4">
+        <h2
+          class="text-lg font-black text-slate-900 dark:text-white tracking-tighter"
+        >
+          Exam Portal
+        </h2>
+        <p
+          class="text-xs font-medium text-slate-500 uppercase tracking-widest mt-1"
+        >
+          Examinee Session
+        </p>
+      </div>
+      <nav class="flex-1 space-y-2">
+        <!-- Active Tab: Dashboard -->
+        <a
+          class="flex items-center gap-3 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 rounded-xl px-4 py-3 shadow-sm shadow-blue-500/10 font-medium text-sm tracking-wide transition-all hover:translate-x-1 duration-300"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="dashboard"
+            >dashboard</span
+          >
+          Dashboard
+        </a>
+        <a
+          class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 font-medium text-sm tracking-wide transition-all hover:bg-blue-50 dark:hover:bg-slate-800/50 hover:translate-x-1 duration-300"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="assignment"
+            >assignment</span
+          >
+          Active Exams
+        </a>
+        <a
+          class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 font-medium text-sm tracking-wide transition-all hover:bg-blue-50 dark:hover:bg-slate-800/50 hover:translate-x-1 duration-300"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="analytics"
+            >analytics</span
+          >
+          Result Analytics
+        </a>
+        <a
+          class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 font-medium text-sm tracking-wide transition-all hover:bg-blue-50 dark:hover:bg-slate-800/50 hover:translate-x-1 duration-300"
+          href="#"
+        >
+          <span class="material-symbols-outlined" data-icon="settings"
+            >settings</span
+          >
+          Settings
+        </a>
+      </nav>
+      <div
+        class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 space-y-2"
+      >
+        <div class="bg-blue-600/5 rounded-2xl p-4 mb-4">
+          <p class="text-xs font-bold text-blue-700 mb-1">Need Help?</p>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Access 24/7 technical support for your session.
+          </p>
+        </div>
+        <a
+          class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 font-medium text-sm tracking-wide transition-all hover:text-error"
+          href="{% url 'deconnexion' %}"
+        >
+          <span class="material-symbols-outlined" data-icon="logout"
+            >logout</span
+          >
+          Log Out
+        </a>
+      </div>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main class="flex-1 h-screen overflow-y-auto relative flex flex-col">
+      <!-- TopAppBar -->
+      <header
+        class="fixed top-0 right-0 left-0 md:left-64 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl h-16 flex justify-between items-center px-8 shadow-sm shadow-blue-500/5"
+      >
+        <div class="flex items-center gap-4">
+          <h1
+            class="text-xl font-bold tracking-tighter text-slate-900 dark:text-slate-50"
+          >
+            Cognitive Sanctuary
+          </h1>
+        </div>
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2">
+            <span
+              class="material-symbols-outlined text-slate-400 text-lg"
+              data-icon="timer"
+              >timer</span
+            >
+            <span class="text-sm font-semibold text-slate-600">02:45:00</span>
+          </div>
+          <button class="text-slate-500 hover:text-blue-600 transition-colors">
+            <span class="material-symbols-outlined" data-icon="notifications"
+              >notifications</span
+            >
+          </button>
+          <div
+            class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden border-2 border-white shadow-sm"
+          >
+            <img
+              alt="Examinee Profile Avatar"
+              class="w-full h-full object-cover"
+              data-alt="Professional headshot of a young male student wearing glasses, soft studio lighting with a neutral gray background"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfUGh23dOLT7VqXzy8JYNRbQ5u_6WmSldEq0vh0JqMWpb8GsQwbMZbcVswpOh7a0XGKUvNCY2C9jfg-F1OJk3oAWbnsPLWcLPVbpbEqwHC94lBEm6LGHwDntayb4ytIshAHQuLAIq0f5_2vgxNnL5a25JpBpPTDy3FPAXAWduos13QgVONY_32rvtnv0dfFhRqfOHXaqR4mZRlURr_Uev-CcC8eWoDTOKJqkZccND89CWHBfdUXLZBOIroImF1diSRvWYfkAUtiXs"
+            />
+          </div>
+        </div>
+      </header>
+      <!-- Dashboard Canvas -->
+      <div class="mt-16 p-8 space-y-8 max-w-7xl mx-auto w-full">
+        <!-- Welcome Header -->
+        <section
+          class="flex flex-col md:flex-row md:items-end justify-between gap-4"
+        >
+          <div>
+            <h2 class="text-3xl font-bold tracking-tight text-on-surface">
+              Bienvenue, {{ request.user.first_name }} {{ request.user.last_name
+              }}.
+            </h2>
+            <p class="text-on-surface-variant mt-1">
+              Your next scheduled assessment begins in
+              <span class="text-primary font-semibold">45 minutes</span>.
+            </p>
+          </div>
+          <div class="flex gap-3">
+            <div
+              class="bg-surface-container-low px-4 py-2 rounded-xl flex items-center gap-2"
+            >
+              <span
+                class="w-2 h-2 rounded-full bg-primary animate-pulse"
+              ></span>
+              <span
+                class="text-xs font-bold text-primary tracking-widest uppercase"
+                >System Online</span
+              >
+            </div>
+          </div>
+        </section>
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Main Featured Action: Start Exam -->
+          <div
+            class="md:col-span-8 bg-gradient-to-br from-primary to-primary-container rounded-[24px] p-8 text-on-primary shadow-xl shadow-blue-500/10 relative overflow-hidden flex flex-col justify-between min-h-[320px]"
+          >
+            <div class="relative z-10">
+              <span
+                class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-[10px] font-bold uppercase tracking-[0.1em] mb-4"
+                >Available Now</span
+              >
+              <h3 class="text-4xl font-extrabold tracking-tight max-w-md">
+                Advanced Quantum Computing Final Assessment
+              </h3>
+              <p
+                class="mt-4 text-on-primary/80 max-w-sm text-lg leading-relaxed"
+              >
+                Proctored session. Ensure your camera is active and you are in a
+                quiet environment.
+              </p>
+            </div>
+            <div class="relative z-10 flex items-center gap-6 mt-8">
+              <a
+                href="{% url 'examen' %}"
+                class="bg-white text-primary px-8 py-4 rounded-xl font-bold text-lg hover:scale-[1.02] transition-transform active:scale-95 shadow-lg flex items-center gap-2"
+              >
+                Commencer l'examen
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </a>
+              <div class="text-sm font-medium text-white/70">
+                <span class="block">Duration: 120 mins</span>
+                <span class="block">Questions: 45</span>
+              </div>
+            </div>
+            <!-- Decorative background graphic -->
+            <div
+              class="absolute -right-16 -bottom-16 w-80 h-80 bg-white/10 rounded-full blur-3xl"
+            ></div>
+            <div class="absolute right-12 top-12 opacity-20">
+              <span
+                class="material-symbols-outlined text-[120px]"
+                data-icon="memory"
+                >memory</span
+              >
+            </div>
+          </div>
+          <!-- Quick Stats Sidebar Cluster -->
+          <div class="md:col-span-4 space-y-6">
+            <!-- Progress Card -->
+            <div
+              class="bg-surface-container-lowest rounded-[24px] p-6 shadow-sm shadow-on-surface/5 flex flex-col justify-between h-full"
+            >
+              <div>
+                <p
+                  class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4"
+                >
+                  Overall Readiness
+                </p>
+                <div class="flex items-end gap-2 mb-2">
+                  <span class="text-5xl font-black text-on-surface"
+                    >{{ derniere_session.score|default:"0" }}</span
+                  >
+                  <span class="text-xl font-bold text-on-surface-variant pb-1"
+                    >%</span
+                  >
+                </div>
+                <div
+                  class="w-full bg-surface-container-highest h-3 rounded-full overflow-hidden"
+                >
+                  <div
+                    class="bg-primary h-full rounded-full"
+                    style="width: {{ derniere_session.score|default:0 }}%"
+                  ></div>
+                </div>
+              </div>
+              <div class="mt-6 pt-6 border-t border-outline-variant/20">
+                <div
+                  class="flex justify-between items-center text-sm font-medium"
+                >
+                  <span class="text-on-surface-variant">Completed Modules</span>
+                  <span class="text-on-surface">12/15</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Upcoming Exams Section -->
+          <div class="md:col-span-12">
+            <div class="flex items-center justify-between mb-6">
+              <h4 class="text-xl font-bold tracking-tight text-on-surface">
+                Upcoming Schedule
+              </h4>
+              <a class="text-primary font-bold text-sm hover:underline" href="#"
+                >View Full Calendar</a
+              >
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- Upcoming Item 1 -->
+              <div
+                class="bg-surface-container-low rounded-2xl p-6 transition-all hover:bg-surface-container-high group"
+              >
+                <div class="flex justify-between items-start mb-4">
+                  <div
+                    class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm text-primary group-hover:bg-primary group-hover:text-white transition-colors"
+                  >
+                    <span class="material-symbols-outlined" data-icon="science"
+                      >science</span
+                    >
+                  </div>
+                  <span
+                    class="text-xs font-bold text-tertiary bg-tertiary-fixed px-2 py-1 rounded-md"
+                    >Nov 24</span
+                  >
+                </div>
+                <h5 class="font-bold text-on-surface mb-1">
+                  Molecular Biology II
+                </h5>
+                <p class="text-sm text-on-surface-variant">
+                  Mid-term Assessment
+                </p>
+                <div
+                  class="mt-4 pt-4 border-t border-outline-variant/30 flex items-center gap-2 text-xs font-semibold text-on-surface-variant"
+                >
+                  <span
+                    class="material-symbols-outlined text-sm"
+                    data-icon="schedule"
+                    >schedule</span
+                  >
+                  09:00 AM - 11:00 AM
+                </div>
+              </div>
+              <!-- Upcoming Item 2 -->
+              <div
+                class="bg-surface-container-low rounded-2xl p-6 transition-all hover:bg-surface-container-high group"
+              >
+                <div class="flex justify-between items-start mb-4">
+                  <div
+                    class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm text-secondary group-hover:bg-secondary group-hover:text-white transition-colors"
+                  >
+                    <span
+                      class="material-symbols-outlined"
+                      data-icon="calculate"
+                      >calculate</span
+                    >
+                  </div>
+                  <span
+                    class="text-xs font-bold text-on-secondary-fixed-variant bg-secondary-fixed px-2 py-1 rounded-md"
+                    >Nov 28</span
+                  >
+                </div>
+                <h5 class="font-bold text-on-surface mb-1">
+                  Discrete Mathematics
+                </h5>
+                <p class="text-sm text-on-surface-variant">Quiz Chapter 4-7</p>
+                <div
+                  class="mt-4 pt-4 border-t border-outline-variant/30 flex items-center gap-2 text-xs font-semibold text-on-surface-variant"
+                >
+                  <span
+                    class="material-symbols-outlined text-sm"
+                    data-icon="schedule"
+                    >schedule</span
+                  >
+                  02:30 PM - 03:30 PM
+                </div>
+              </div>
+              <!-- Upcoming Item 3 -->
+              <div
+                class="bg-surface-container-low rounded-2xl p-6 transition-all hover:bg-surface-container-high group"
+              >
+                <div class="flex justify-between items-start mb-4">
+                  <div
+                    class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shadow-sm text-tertiary group-hover:bg-tertiary group-hover:text-white transition-colors"
+                  >
+                    <span
+                      class="material-symbols-outlined"
+                      data-icon="psychology"
+                      >psychology</span
+                    >
+                  </div>
+                  <span
+                    class="text-xs font-bold text-on-tertiary-fixed-variant bg-tertiary-fixed px-2 py-1 rounded-md"
+                    >Dec 02</span
+                  >
+                </div>
+                <h5 class="font-bold text-on-surface mb-1">
+                  Cognitive Psychology
+                </h5>
+                <p class="text-sm text-on-surface-variant">
+                  Final Project Viva
+                </p>
+                <div
+                  class="mt-4 pt-4 border-t border-outline-variant/30 flex items-center gap-2 text-xs font-semibold text-on-surface-variant"
+                >
+                  <span
+                    class="material-symbols-outlined text-sm"
+                    data-icon="video_call"
+                    >video_call</span
+                  >
+                  Online Interview
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Recent Results Section -->
+          <div class="md:col-span-12">
+            <div class="flex items-center justify-between mb-6">
+              <h4 class="text-xl font-bold tracking-tight text-on-surface">
+                Recent Results
+              </h4>
+              <button
+                class="text-on-surface-variant font-bold text-sm flex items-center gap-1 hover:text-primary transition-colors"
+              >
+                Full Report
+                <span
+                  class="material-symbols-outlined text-sm"
+                  data-icon="open_in_new"
+                  >open_in_new</span
+                >
+              </button>
+            </div>
+            <div
+              class="bg-surface-container-lowest rounded-[24px] overflow-hidden shadow-sm shadow-on-surface/5"
+            >
+              <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                  <thead>
+                    <tr class="bg-surface-container-low/50">
+                      <th
+                        class="px-8 py-5 text-xs font-bold text-on-surface-variant uppercase tracking-widest"
+                      >
+                        Assessment Name
+                      </th>
+                      <th
+                        class="px-8 py-5 text-xs font-bold text-on-surface-variant uppercase tracking-widest"
+                      >
+                        Date Completed
+                      </th>
+                      <th
+                        class="px-8 py-5 text-xs font-bold text-on-surface-variant uppercase tracking-widest text-center"
+                      >
+                        Score
+                      </th>
+                      <th
+                        class="px-8 py-5 text-xs font-bold text-on-surface-variant uppercase tracking-widest text-center"
+                      >
+                        Status
+                      </th>
+                      <th class="px-8 py-5"></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant/10">
+                    <tr
+                      class="hover:bg-surface-container-low/20 transition-colors"
+                    >
+                      <td class="px-8 py-6">
+                        <div class="font-bold text-on-surface">
+                          Data Structures &amp; Algorithms
+                        </div>
+                        <div class="text-xs text-on-surface-variant mt-0.5">
+                          Term 2 Examination
+                        </div>
+                      </td>
+                      <td class="px-8 py-6 text-sm text-on-surface-variant">
+                        Oct 14, 2023
+                      </td>
+                      <td class="px-8 py-6 text-center">
+                        <span class="text-lg font-black text-primary"
+                          >92/100</span
+                        >
+                      </td>
+                      <td class="px-8 py-6 text-center">
+                        <span
+                          class="inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-bold"
+                          >EXCELLENT</span
+                        >
+                      </td>
+                      <td class="px-8 py-6 text-right">
+                        <button
+                          class="text-primary hover:bg-primary-container/10 p-2 rounded-lg"
+                        >
+                          <span
+                            class="material-symbols-outlined"
+                            data-icon="download"
+                            >download</span
+                          >
+                        </button>
+                      </td>
+                    </tr>
+                    <tr
+                      class="hover:bg-surface-container-low/20 transition-colors"
+                    >
+                      <td class="px-8 py-6">
+                        <div class="font-bold text-on-surface">
+                          Machine Learning Foundations
+                        </div>
+                        <div class="text-xs text-on-surface-variant mt-0.5">
+                          Practical Lab Test
+                        </div>
+                      </td>
+                      <td class="px-8 py-6 text-sm text-on-surface-variant">
+                        Oct 08, 2023
+                      </td>
+                      <td class="px-8 py-6 text-center">
+                        <span class="text-lg font-black text-secondary"
+                          >78/100</span
+                        >
+                      </td>
+                      <td class="px-8 py-6 text-center">
+                        <span
+                          class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant text-xs font-bold"
+                          >COMPLETED</span
+                        >
+                      </td>
+                      <td class="px-8 py-6 text-right">
+                        <button
+                          class="text-primary hover:bg-primary-container/10 p-2 rounded-lg"
+                        >
+                          <span
+                            class="material-symbols-outlined"
+                            data-icon="download"
+                            >download</span
+                          >
+                        </button>
+                      </td>
+                    </tr>
+                    <tr
+                      class="hover:bg-surface-container-low/20 transition-colors"
+                    >
+                      <td class="px-8 py-6">
+                        <div class="font-bold text-on-surface">
+                          Cybersecurity Ethics
+                        </div>
+                        <div class="text-xs text-on-surface-variant mt-0.5">
+                          Graded Discussion Session
+                        </div>
+                      </td>
+                      <td class="px-8 py-6 text-sm text-on-surface-variant">
+                        Sep 29, 2023
+                      </td>
+                      <td class="px-8 py-6 text-center">
+                        <span class="text-lg font-black text-primary"
+                          >88/100</span
+                        >
+                      </td>
+                      <td class="px-8 py-6 text-center">
+                        <span
+                          class="inline-flex items-center px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed text-xs font-bold"
+                          >EXCELLENT</span
+                        >
+                      </td>
+                      <td class="px-8 py-6 text-right">
+                        <button
+                          class="text-primary hover:bg-primary-container/10 p-2 rounded-lg"
+                        >
+                          <span
+                            class="material-symbols-outlined"
+                            data-icon="download"
+                            >download</span
+                          >
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Footer Spacing -->
+        <div class="h-12"></div>
+      </div>
+    </main>
+    <!-- BottomNavBar for Mobile (Platform Pivot) -->
+    <nav
+      class="md:hidden fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-lg flex justify-around items-center h-20 px-6 z-50 border-t-0 shadow-[0_-10px_25px_-5px_rgba(0,0,0,0.05)]"
+    >
+      <button class="flex flex-col items-center gap-1 text-primary">
+        <span
+          class="material-symbols-outlined"
+          data-icon="dashboard"
+          style="font-variation-settings: &quot;FILL&quot; 1"
+          >dashboard</span
+        >
+        <span class="text-[10px] font-bold uppercase tracking-widest"
+          >Home</span
+        >
+      </button>
+      <button class="flex flex-col items-center gap-1 text-on-surface-variant">
+        <span class="material-symbols-outlined" data-icon="assignment"
+          >assignment</span
+        >
+        <span class="text-[10px] font-bold uppercase tracking-widest"
+          >Exams</span
+        >
+      </button>
+      <button class="flex flex-col items-center gap-1 text-on-surface-variant">
+        <span class="material-symbols-outlined" data-icon="analytics"
+          >analytics</span
+        >
+        <span class="text-[10px] font-bold uppercase tracking-widest"
+          >Results</span
+        >
+      </button>
+      <button class="flex flex-col items-center gap-1 text-on-surface-variant">
+        <span class="material-symbols-outlined" data-icon="person">person</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest"
+          >Profile</span
+        >
+      </button>
+    </nav>
+  </body>
+</html>
